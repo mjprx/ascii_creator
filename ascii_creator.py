@@ -6,6 +6,17 @@ import numpy as np
 
 caracteres = " .:-=+*#%@"
 
+rose = "\033[38;2;255;170;204m"
+violet = "\033[38;2;200;170;255m"
+normal = "\033[0m"
+
+
+def afficher_accueil():
+    print()
+    print(rose + "  ✿ ･ﾟ✧ ascii creator ✧ﾟ･ ✿")
+    print(violet + "        by Marie Justine" + normal)
+    print()
+
 
 def choisir_image():
     dossier = os.path.dirname(os.path.abspath(__file__))
@@ -20,12 +31,21 @@ def choisir_image():
 
     images.sort(key=os.path.getmtime, reverse=True)
 
-    for numero, chemin in enumerate(images, 1):
-        print(numero, "-", os.path.basename(chemin))
+    afficher_accueil()
 
-    choix = input("Quelle image ? (Entrée = la première) ").strip()
+    for numero, chemin in enumerate(images, 1):
+        nom = os.path.basename(chemin)
+        print(f"     {rose}♡ {violet}{numero}{normal}  {nom}")
+    print(f"     {rose}♡ {violet}q{normal}  quitter")
+    print()
+
+    choix = input(f"  {rose}✧{normal} Quelle image ? (Entrée = la première) ").strip()
     if choix == "":
         choix = "1"
+
+    if choix.lower() == "q":
+        print(f"  {rose}✿{normal} À bientôt !")
+        sys.exit()
 
     if not choix.isdecimal() or not 1 <= int(choix) <= len(images):
         print("ce numéro n'existe pas")
