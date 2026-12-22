@@ -19,14 +19,14 @@ def afficher_accueil():
 
 
 def choisir_image():
-    dossier = os.path.dirname(os.path.abspath(__file__))
+    dossier = os.getcwd()
     images = []
     for nom in os.listdir(dossier):
         if nom.lower().endswith((".jpg", ".jpeg", ".png")):
             images.append(os.path.join(dossier, nom))
 
     if len(images) == 0:
-        print("pas d'image dans le dossier")
+        print("pas d'image dans ce dossier")
         sys.exit()
 
     images.sort(key=os.path.getmtime, reverse=True)
